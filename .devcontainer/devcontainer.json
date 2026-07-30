@@ -1,0 +1,25 @@
+```jsonc
+{
+  "name": "Codespace with Antigravity CLI",
+
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+
+  "postCreateCommand": "curl -fsSL https://antigravity.google/cli/install.sh | bash && $HOME/.local/bin/agy install --skip-aliases && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> $HOME/.bashrc",
+
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/codespace/.local/bin"
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
+```
